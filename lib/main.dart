@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:moves_app/all_movies_page.dart';
 import 'package:moves_app/moves_home_page.dart';
 
 void main() {
@@ -16,7 +17,9 @@ class MyApp extends StatelessWidget {
 
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home:  AllMovies(),
+      home:  AllMoviesPage(),
+        
+
     );
   }
 }

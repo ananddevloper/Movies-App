@@ -12,7 +12,7 @@ class AllMovies extends StatefulWidget {
 
 class _AllMoviesState extends State<AllMovies> {
   List<Map<String, dynamic>> moviesDetails = [];
-
+bool loading = false;
   Future<void>fatchMovies() async {
     var headers = {
       'Authorization':
@@ -31,7 +31,7 @@ class _AllMoviesState extends State<AllMovies> {
 
     moviesDetails=  resultList.map((e) => e as Map<String, dynamic>).toList();
     setState(() {
-      
+      bool loading = true;
     });
   }
 
