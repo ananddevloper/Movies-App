@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
@@ -93,8 +94,6 @@ class _AllMoviesPageState extends State<AllMoviesPage> {
     setState(() {});
   }
 
-
-
   void upcomingMovies () async {
 var headers = {
       'Authorization':
@@ -109,13 +108,9 @@ List resultList = data['results'];
 
 upcomingMoviesSections = resultList.map((e)=> e as Map<String,dynamic>).toList();
 
-setState(() {
-  
-});
+setState(() {});
 
-
-
-  }
+}
 
   @override
   void initState() {
@@ -191,10 +186,15 @@ setState(() {
               SizedBox(height: 20),
               CarouselSlider(
                 items: nowPlayingMovies.map((e) {
-                  return getCarousalContainer(
-                    image: 'https://image.tmdb.org/t/p/w500${e['poster_path']}',
-                    ntitle: e['original_title'],
-                    nSubTitle: e['title'],
+                  return InkWell(
+                    onTap: () {
+                      Navigator.push(context, MaterialPageRoute(builder:(context) => MoviesDetails(movieId: e['id'].toString(),)),);
+                    },
+                    child: getCarousalContainer(
+                      image: 'https://image.tmdb.org/t/p/w500${e['poster_path']}',
+                      ntitle: e['original_title'],
+                      nSubTitle: e['title'],
+                    ),
                   );
                 }).toList(),
                 options: CarouselOptions(
@@ -272,11 +272,16 @@ setState(() {
               Expanded(
                 child: SizedBox(
                   width: 160,
-                  child: ClipRRect(
-                    borderRadius: BorderRadiusGeometry.circular(20),
-                    child: Image.network(
-                      "https://image.tmdb.org/t/p/w500${movieList[index]['poster_path']}",
-                      fit: BoxFit.cover,
+                  child: InkWell(
+                    onTap: () {
+                      Navigator.push(context, MaterialPageRoute(builder:(context) => MoviesDetails(movieId: movieList[index]['id'].toString(),)));
+                    },
+                    child: ClipRRect(
+                      borderRadius: BorderRadiusGeometry.circular(20),
+                      child: Image.network(
+                        "https://image.tmdb.org/t/p/w500${movieList[index]['poster_path']}",
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ),
                 ),
