@@ -11,7 +11,7 @@ class MoviesDetails extends StatefulWidget {
 } //Widget ka structure
 
 class _MoviesDetailsState extends State<MoviesDetails> {
-  Map<String, dynamic> movieDetails = {}; // Api se aane wale full dat
+  Map<String, dynamic>movieDetails = {}; // Api se aane wale full dat
   bool loading = false; // loader dikhane kly
   void fatchMoviesDetails() async {
     //Api call karne wala method

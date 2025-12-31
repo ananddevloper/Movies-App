@@ -16,11 +16,11 @@ class AllMoviesPage extends StatefulWidget {
 }
 
 class _AllMoviesPageState extends State<AllMoviesPage> {
-  List<Map<String, dynamic>> nowPlayingMovies =
-      []; // ye humne list of map banaya hai
+  List<Map<String, dynamic>> nowPlayingMovies = []; // Ye list variable hai
   List<Map<String, dynamic>> popularMoviesSections = [];
   List<Map<String, dynamic>> topRatedMoviesSections = [];
   List<Map<String,dynamic>> upcomingMoviesSections = [];
+  
   void allCategoryMovies() async {
     var headers = {
       'Authorization':
@@ -30,17 +30,19 @@ class _AllMoviesPageState extends State<AllMoviesPage> {
 
     Uri uri = Uri.parse(
       'https://api.themoviedb.org/3/movie/now_playing?language=en-US&page=1',
-    );
+    );  //API end point
 
-    Response response = await get(uri, headers: headers);
+    Response response = await get(uri, headers: headers); // Get request bheja
 
-    Map data = jsonDecode(response.body);
+    Map data = jsonDecode(response.body);  // JSON response ko dart Map me convert kiya
 
-    List resultList = data['results'];
+    List resultList = data['results'];    // result key se movies ki list neklai
 
     nowPlayingMovies = resultList
+    
         .map((e) => e as Map<String, dynamic>)
         .toList();
+       // raw list ko proper List<Map> me convert kiya
     setState(() {});
   }
 
@@ -108,7 +110,9 @@ List resultList = data['results'];
 
 upcomingMoviesSections = resultList.map((e)=> e as Map<String,dynamic>).toList();
 
-setState(() {});
+setState(() {
+  
+});
 
 }
 
@@ -177,9 +181,14 @@ setState(() {});
                       ),
                     ),
                   ),
-                  Text(
-                    'see More',
-                    style: TextStyle(fontSize: 17, color: Colors.white),
+                  InkWell(
+                    onTap: () {
+                      Navigator.push(context, MaterialPageRoute(builder:(context) => AllMovies() ) );
+                    },
+                    child: Text(
+                      'see More',
+                      style: TextStyle(fontSize: 17, color: Colors.white),
+                    ),
                   ),
                 ],
               ),
@@ -335,8 +344,7 @@ setState(() {});
           right: 0,
           bottom: 0,
           child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
-
+            padding: EdgeInsets.symmetric(horizontal: 20, vertical: 5),            
             decoration: BoxDecoration(
               borderRadius: BorderRadius.only(
                 bottomLeft: Radius.circular(12),
@@ -353,7 +361,6 @@ setState(() {});
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-
               children: [
                 Text(
                   ntitle,

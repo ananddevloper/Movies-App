@@ -28,7 +28,6 @@ bool loading = false;
     Map data = jsonDecode(response.body);
     List resultList = data["results"];
     print(resultList);
-
     moviesDetails=  resultList.map((e) => e as Map<String, dynamic>).toList();
     setState(() {
       bool loading = true;
